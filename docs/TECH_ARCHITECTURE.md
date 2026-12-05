@@ -33,6 +33,7 @@ opskit/
   hosts/                <host>.yaml host registry: IPs, mode, capacity (git-ignored)
   clients/              git-ignored registry
   tests/                bats tests + fixtures
+  toolbox/              dev-only Linux toolbox image for Windows without WSL (Dockerfile, run.sh, toolbox.ps1)
 packages/pieces/custom/<name>   our pieces
 .github/workflows/opskit-ci.yml   (opskit-image.yml is V2)
 docs/                   SPEC, ADRs, runbooks/

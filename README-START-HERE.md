@@ -6,8 +6,9 @@ This repo = Activepieces Community Edition (upstream, pinned release, see `docs/
 Read **`docs/HANDOFF.md`** first, and **`docs/BRANCHES.md`** before any git work (main is the source of truth; merge unmerged `claude/*` branches first): a copy-paste prompt, reading order, machine setup (`opskit/bin/dev-env`) and how to continue. Nothing requires Claude.
 
 ## How work happens
-- **Cloud (default):** open the repo in a Claude Code session at claude.ai/code. `.claude/hooks/session-start.sh` runs `opskit/bin/dev-env` (installs shellcheck/bats/rclone/age, starts Docker). Claude works on its `claude/...` branch; at the end of every working day it opens a PR and you merge it into `main` (`docs/BRANCHES.md`).
-- **Laptop (optional):** WSL2 Ubuntu + Docker Desktop, repo cloned inside WSL, any AI tool. Run `opskit/bin/dev-env`. Same commands.
+- **Local laptop session (default since 3 Dec 2026):** one Claude Code session on the owner's Windows laptop does code, docs and Chrome tasks. **No cloud sessions (claude.ai/code), no Remote Control, no artifacts**: the Claude account is shared with other people (`docs/HANDOFF.md` owner context). Bash checks run in the Docker toolbox: `.\opskit\toolbox\toolbox.ps1` (= `opskit/bin/check --quick`). Work on a `work/<date>-<topic>` branch; at the end of every working day open a PR and the owner merges it into `main` (`docs/BRANCHES.md`).
+- **Laptop with WSL2 (optional):** WSL2 Ubuntu + Docker Desktop, repo cloned inside WSL, any AI tool. Run `opskit/bin/dev-env`. Same commands.
+- **Cloud session (retired for this project):** `.claude/hooks/session-start.sh` still runs `opskit/bin/dev-env` there, but do not use it while the Claude account is shared.
 
 ## Commands (slash skills in `.agents/skills/opskit-*`)
 | Command | What it does |
